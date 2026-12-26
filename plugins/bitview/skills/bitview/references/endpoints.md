@@ -1,0 +1,155 @@
+# Bitview endpoints
+
+Base URL: https://bitview.space. Every operation, with its query parameters (`*` required). Response schemas: https://bitview.space/llms-full.txt.
+
+- `GET /health` Health check
+- `GET /version` API version
+- `GET /api/server/sync` Sync status
+- `GET /api/server/logs` Logs. Query: `after`
+- `GET /api/server/disk` Disk usage
+- `GET /api/series` Series catalog
+- `GET /api/catalog` Catalog front
+- `GET /api/catalog/{sheet}` Catalog sheet
+- `GET /api/series/count` Series count
+- `GET /api/series/indexes` List available indexes
+- `GET /api/series/list` Series list. Query: `page`, `per_page`, `q`
+- `GET /api/series/search` Search series. Query: `q`*, `limit`
+- `GET /api/series/search/latest` Search series, with their latest values. Query: `q`*, `limit`
+- `GET /api/series/{series}` Get series info
+- `GET /api/series/{series}/{index}` Get series data. Query: `start`, `end`, `limit`, `format`
+- `GET /api/series/{series}/{index}/table` Get series as a table. Query: `start`, `end`, `limit`, `format`
+- `GET /api/series/{series}/{index}/data` Get raw series data. Query: `start`, `end`, `limit`, `format`
+- `GET /api/series/{series}/{index}/latest` Get latest series value
+- `GET /api/series/{series}/{index}/len` Get series data length
+- `GET /api/series/{series}/{index}/version` Get series version
+- `GET /api/series/bulk` Bulk series data. Query: `series`*, `index`*, `start`, `end`, `limit`, `format`
+- `GET /api/series/compute` Compute a formula over series. Query: `formula`*, `index`, `start`, `end`, `limit`
+- `GET /api/urpd` Available URPD cohorts
+- `GET /api/urpd/{cohort}` Latest URPD. Query: `agg`, `weight`
+- `GET /api/urpd/{cohort}/{point}` URPD at block height or date. Query: `agg`, `weight`
+- `GET /api/series/last-time` Get the last time a series was like this. Query: `series`*, `at`, `value`
+- `GET /api/series/{series}/{index}/ranking` Get a series' highest or lowest rows. Query: `order`, `limit`, `start`, `end`, `at`
+- `GET /api/v1/difficulty-adjustment` Difficulty adjustment
+- `GET /api/v1/prices` Current BTC price
+- `GET /api/v1/historical-price` Historical price. Query: `timestamp`, `currency`
+- `GET /api/address/balances` Latest addresses by balance
+- `GET /api/address/balances/{point}` Addresses by balance at block height or date
+- `GET /api/address/breakdown` Funded addresses by type, exposure, last signed year and balance
+- `GET /api/address/exposed-balances` Exposed addresses by balance
+- `GET /api/address/hash-prefix/{address_type}/{prefix}` Address hash-prefix matches
+- `GET /api/address/{address}` Address information
+- `GET /api/address/{address}/exposed` Address exposure
+- `GET /api/address/{address}/history` Address history. Query: `start`, `end`, `order`, `after_txid`, `limit`, `format`
+- `GET /api/address/{address}/txs` Address transactions. Query: `after_txid`, `max_txs`
+- `GET /api/address/{address}/txs/chain` Address confirmed transactions. Query: `max_txs`
+- `GET /api/address/{address}/txs/chain/{after_txid}` Address confirmed transactions (paginated). Query: `max_txs`
+- `GET /api/address/{address}/txs/summary` Address transaction summary. Query: `max_txs`
+- `GET /api/address/{address}/txs/summary/{last_seen_txid}` Address transaction summary (paginated). Query: `max_txs`
+- `GET /api/address/{address}/txs/brief` Address transactions in brief
+- `GET /api/address/{address}/txs/mempool` Address mempool transactions. Query: `max_txs`
+- `GET /api/address/{address}/utxo` Address UTXOs
+- `GET /api/v1/validate-address/{address}` Validate address
+- `GET /api/block/{hash}` Block information
+- `GET /api/v1/block/{hash}` Block with extras
+- `GET /api/v1/block/{hash}/summary` Block summary
+- `GET /api/v1/block/{hash}/tx/{txid}/summary` Block summary of one transaction
+- `GET /api/block/{hash}/sent` What a block's transactions sent
+- `GET /api/block/{hash}/notes` A block's notes by kind
+- `GET /api/block/{hash}/header` Block header
+- `GET /api/block-height/{height}` Block hash by height
+- `GET /api/v1/mining/blocks/timestamp/{timestamp}` Block by timestamp
+- `GET /api/block/{hash}/raw` Raw block
+- `GET /api/block/{hash}/status` Block status
+- `GET /api/blocks/tip/height` Block tip height
+- `GET /api/blocks/tip/hash` Block tip hash
+- `GET /api/block/{hash}/txid/{index}` Transaction ID at index
+- `GET /api/block/{hash}/txids` Block transaction IDs
+- `GET /api/block/{hash}/txs` Block transactions
+- `GET /api/block/{hash}/txs/{start_index}` Block transactions (paginated)
+- `GET /api/blocks` Recent blocks
+- `GET /api/blocks/{height}` Blocks from height
+- `GET /api/v1/blocks` Recent blocks with extras
+- `GET /api/v1/blocks/{height}` Blocks from height with extras
+- `GET /api/v1/chain-tips` Chain tips
+- `GET /api/v1/stale-tips` Stale tips
+- `GET /api/v1/stale-tips/{height}` Stale tips below a height
+- `GET /api/blocks/patoshi` Blocks likely mined by Satoshi
+- `GET /api/server/audits/{start}` Block audits as a text file
+- `GET /api/server/audits` Audited heights
+- `GET /api/v1/block/{hash}/audit-summary` Block health of a block
+- `GET /api/v1/mining/blocks/audit/{hash}` Transactions a block left out of or added to its expected template
+- `GET /api/v1/mining/blocks/audit/score/{hash}` Block health score of a block
+- `GET /api/v1/mining/blocks/audit/scores` Block health of the latest 16 blocks
+- `GET /api/v1/mining/blocks/audit/scores/{height}` Block health of the 16 blocks through a height
+- `GET /api/v1/mining/blocks/predictions/{time_period}` Block health over time
+- `GET /api/v1/block/{hash}/tx/{txid}/audit` Whether a mined transaction was expected
+- `GET /api/deployments` Soft-fork deployments
+- `GET /api/v1/mining/pools` List all mining pools
+- `GET /api/v1/mining/pools/{time_period}` Mining pool statistics
+- `GET /api/v1/mining/pool/{slug}` Mining pool details
+- `GET /api/v1/mining/hashrate/pools` All pools hashrate (all time)
+- `GET /api/v1/mining/hashrate/pools/{time_period}` All pools hashrate
+- `GET /api/v1/mining/pool/{slug}/hashrate` Mining pool hashrate
+- `GET /api/v1/mining/pool/{slug}/blocks` Mining pool blocks
+- `GET /api/v1/mining/pool/{slug}/blocks/{height}` Mining pool blocks before height
+- `GET /api/v1/mining/hashrate` Network hashrate (all time)
+- `GET /api/v1/mining/hashrate/{time_period}` Network hashrate
+- `GET /api/v1/mining/difficulty-adjustments` Difficulty adjustments (all time)
+- `GET /api/v1/mining/difficulty-adjustments/{time_period}` Difficulty adjustments
+- `GET /api/v1/mining/reward-stats/{block_count}` Mining reward statistics
+- `GET /api/v1/mining/blocks/fees/{time_period}` Block fees
+- `GET /api/v1/mining/blocks/rewards/{time_period}` Block rewards
+- `GET /api/v1/mining/blocks/fee-rates/{time_period}` Block fee rates
+- `GET /api/v1/mining/blocks/fee-rates/{time_period}/precise` Block fee rates (precise)
+- `GET /api/v1/mining/blocks/sizes-weights/{time_period}` Block sizes and weights
+- `GET /api/v1/fees/mempool-blocks` Projected mempool blocks
+- `GET /api/v1/fees/recommended` Recommended fees
+- `GET /api/v1/fees/precise` Recommended fee rates (precise)
+- `GET /api/fees/now` What to pay now, and how soon each fee rate would get into a block
+- `GET /api/fees/usual` Usual fees by hour and day
+- `GET /api/mempool` Mempool statistics
+- `GET /api/mempool/txids` Mempool transaction IDs
+- `GET /api/mempool/recent` Recent mempool transactions
+- `GET /api/v1/replacements` Recent RBF replacements
+- `GET /api/v1/fullrbf/replacements` Recent full-RBF replacements
+- `GET /api/mempool-blocks/{index}` Projected mempool block
+- `GET /api/mempool-blocks/{index}/diff/{since}` Projected mempool block changes
+- `GET /api/block-template` Next block template
+- `GET /api/tx-index/{index}` Txid by index
+- `GET /api/txs/kind/{kind}` Transactions of a kind. Query: `start`, `end`
+- `GET /api/v1/cpfp/{txid}` CPFP info
+- `GET /api/v1/tx/{txid}/rbf` RBF replacement history
+- `GET /api/tx/{txid}` Transaction information
+- `GET /api/tx/{txid}/hex` Transaction hex
+- `GET /api/tx/{txid}/merkleblock-proof` Transaction merkleblock proof
+- `GET /api/tx/{txid}/merkle-proof` Transaction merkle proof
+- `GET /api/tx/{txid}/outspend/{vout}` Output spend status
+- `GET /api/tx/{txid}/outspends` All output spend statuses
+- `GET /api/tx/{txid}/progress` Where a payment stands
+- `GET /api/txs/outspends` Output spend statuses of several transactions. Query: `txids`*
+- `GET /api/tx/{txid}/raw` Transaction raw
+- `GET /api/tx/{txid}/status` Transaction status
+- `GET /api/v1/transaction-times` Transaction first-seen times. Query: `txId[]`*
+- `GET /api/old-coins/days` The oldest coin that moved each day
+- `GET /api/old-coins/{age}` Old coins that moved lately
+- `GET /api/old-coins/{age}/{date}` Old coins that moved on a day
+- `GET /api/txs/day/{date}` A day's transactions
+- `GET /api/utxo-set` Latest UTXO set. Query: `index`
+- `GET /api/utxo-set/{point}` UTXO set at block height or date. Query: `index`
+- `GET /api/utxo-set/{point}/diff` UTXO set changes of a block or date
+- `GET /api/utxo-set/{point}/flows` Where the coins of a block or date went, by type
+- `GET /api/coins` Coins that match a rule. Query: `where`*, `at`
+- `GET /blindbit/mainnet/info` Server info
+- `GET /blindbit/mainnet/block-height` Last indexed block
+- `GET /blindbit/mainnet/block-hash/{height}` Block hash
+- `GET /blindbit/mainnet/tweak-index/{height}` Tweak index. Query: `dustLimit`
+- `GET /blindbit/mainnet/tweaks/{height}` Cut-through tweaks. Query: `dustLimit`
+- `GET /blindbit/mainnet/filter/{kind}/{height}` Block filter
+- `GET /blindbit/mainnet/spent-index/{height}` Spent index
+- `GET /blindbit/mainnet/utxos/{height}` Taproot outputs
+- `GET /api/oracle/price` Live BTC/USD price
+- `GET /api/oracle/live` The oracle now
+- `GET /api/oracle/blocks/{height}` The oracle at a block
+- `GET /api/oracle/payments/{start}` The oracle's payments, 144 blocks at a time
+- `GET /openapi.json` OpenAPI specification
+- `GET /api.json` Compact API summary

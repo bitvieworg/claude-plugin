@@ -1,0 +1,30 @@
+{
+  "name": "bitview",
+  "displayName": "Bitview",
+  "version": "2026.12.5",
+  "description": "Bitcoin data from Bitview, read from a full node: on-chain metrics (MVRV, realized price, SOPR, holder cohorts, supply by age), blocks, transactions, addresses, mempool and fees, mining and difficulty, and the BTC/USD price, computed from the chain since 2015. Free and read-only, with no API key.",
+  "author": {
+    "name": "Bitview"
+  },
+  "homepage": "https://bitview.space",
+  "repository": "https://github.com/bitvieworg/bitview",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://bitview.space/privacy/",
+  "termsOfServiceUrl": "https://bitview.space/terms/",
+  "supportUrl": "https://bitview.space/support/",
+  "documentationUrl": "https://github.com/bitvieworg/bitview/tree/prod/plugins/bitview",
+  "keywords": [
+    "bitcoin",
+    "blockchain",
+    "on-chain",
+    "mempool",
+    "mining",
+    "market-data"
+  ],
+  "mcpServers": {
+    "bitview": {
+      "type": "http",
+      "url": "https://bitview.space/mcp"
+    }
+  }
+}
